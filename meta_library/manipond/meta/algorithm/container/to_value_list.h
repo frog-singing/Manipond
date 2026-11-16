@@ -6,6 +6,7 @@
 #include <manipond/exosuit/error/dependent_false.h>
 #include <manipond/meta/constraint/container.h>
 #include <manipond/meta/wrapper/list.h>
+#include "get_element.h"
 #include <cstddef> //用于 std::size_t
 #include <utility> //用于 std::index_sequence, std::make_index_sequence
 #include <type_traits> //用于 std::remove_cvref_t (C++20)
@@ -52,7 +53,7 @@ namespace manipond::meta::container
 		template<std::size_t... I> struct impl<std::index_sequence<I...>>
 		{
 			using type = ValueList<
-				std::get<I>(Container)...
+				get_element<I>(Container)...
 			>;
 		};
 

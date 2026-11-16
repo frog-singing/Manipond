@@ -36,23 +36,38 @@ namespace manipond::meta
     template <typename Tuple>
     concept empty_tuple = std::tuple_size<std::remove_cvref_t<Tuple>>::value == 0;
 
-    template <typename Tuple>
+    template <typename Tuple, std::size_t Index = 0>
     concept has_tuple_element = requires {
-        typename std::tuple_element<0, std::remove_cvref_t<Tuple>>::type;
+        typename std::tuple_element<Index, std::remove_cvref_t<Tuple>>::type;
     };
 
-    //为了配合 std::apply，锁定为 std::get，暂不支持成员函数 get 和 ADL get
-    template <typename Tuple>
-    concept can_get_element = requires(Tuple&& tuple)
+    template <typename Tuple, std::size_t Index = 0>
+    concept has_member_get = requires(Tuple && tuple)
     {
-        std::get<0>(std::forward<Tuple>(tuple));
+        std::forward<Tuple>(tuple).template get<Index>();
     };
+
+    namespace has_adl_get_detail
+    {
+        template <std::size_t> void get() = delete; //避免外层 get 遮蔽 ADL
+
+        template <typename Tuple, std::size_t Index = 0>
+        concept has_adl_get = requires(Tuple && tuple)
+        {
+            get<Index>(std::forward<Tuple>(tuple));
+        };
+    }
+
+    using has_adl_get_detail::has_adl_get;
 
     template <typename Tuple>
     concept TupleLike = has_tuple_size<Tuple> &&
         (
             empty_tuple<Tuple> ||
-            (has_tuple_element<Tuple> && can_get_element<Tuple>)
+            (
+                has_tuple_element<Tuple> &&
+                (has_member_get<Tuple> || has_adl_get<Tuple>)
+            )
         );
 
 }

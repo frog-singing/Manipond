@@ -242,19 +242,4 @@ namespace std
 		using type = decltype(manipond::meta::list::value_list<Value...>::template element<Index>);
 	};
 
-	//值列表的 get 函数重载
-	template<size_t Index, auto... Value>
-		requires (Index < sizeof...(Value))
-	constexpr auto get(const manipond::meta::list::value_list<Value...>&) noexcept
-	{
-		return manipond::meta::list::value_list<Value...>::template element<Index>;
-	}
-
-	template<size_t Index, auto... Value>
-		requires (Index < sizeof...(Value))
-	constexpr auto get(const volatile manipond::meta::list::value_list<Value...>&) noexcept
-	{
-		return manipond::meta::list::value_list<Value...>::template element<Index>;
-	}
-
 }
