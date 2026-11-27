@@ -133,7 +133,7 @@ namespace manipond::meta::predicate::quantifier
 
 		static constexpr bool solve(constructible_to<bool> auto... condition)
 		{
-			return (... + static_cast<std::size_t>(condition)) == Target;
+			return (std::size_t{ 0 } + ... + std::size_t{ bool{ condition } }) == Target;
 		}
 
 		struct solver
@@ -157,7 +157,7 @@ namespace manipond::meta::predicate::quantifier
 
 		static constexpr bool solve(constructible_to<bool> auto... condition)
 		{
-			return (... + static_cast<std::size_t>(condition)) <= Threshold;
+			return (std::size_t{ 0 } + ... + std::size_t{ bool{ condition } }) <= Threshold;
 		}
 
 		struct solver
@@ -181,7 +181,7 @@ namespace manipond::meta::predicate::quantifier
 
 		static constexpr bool solve(constructible_to<bool> auto... condition)
 		{
-			return (... + static_cast<std::size_t>(condition)) > Threshold;
+			return (std::size_t{ 0 } + ... + std::size_t{ bool{ condition } }) > Threshold;
 		}
 
 		struct solver
