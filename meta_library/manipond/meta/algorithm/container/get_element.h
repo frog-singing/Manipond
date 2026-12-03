@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 #pragma once
-#include <manipond/exosuit/error/dependent_false.h>
+#include <manipond/exosuit/error/error_context.h>
 #include <manipond/meta/constraint/container.h>
 #include <cstddef> //用于 std::size_t
 #include <utility> //用于 std::forward
@@ -29,7 +29,7 @@ namespace manipond::meta::container::get_element_detail
         }
         else
         {
-            static_assert(exosuit::dependent_false_v<TupleType>,
+            static_assert(exosuit::typewise::error_context<TupleType>,
                 "[manipond::meta] Requires member or ADL get<I>.");
         }
     }
@@ -46,7 +46,7 @@ namespace manipond::meta::container::get_element_detail
 
 		else
 		{
-            static_assert(exosuit::dependent_false_v<TupleType>,
+            static_assert(exosuit::typewise::error_context<TupleType>,
                 "[manipond::meta] Requires member or ADL get<I>.");
 
 			return false;

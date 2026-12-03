@@ -6,7 +6,7 @@
 #include <version> //用于 __cpp_pack_indexing (C++26)，C++20标准
 #include <manipond/exosuit/adaptation/cxx_standard.h>
 
-#include <manipond/exosuit/error/dependent_false.h>
+#include <manipond/exosuit/error/error_context.h>
 #include "tag.h"
 #include "indexed_type.h"
 #include <cstddef> //用于 std::size_t
@@ -155,7 +155,7 @@ namespace manipond::meta::list
 	template<typename List>
 	struct as_type_list_impl
 	{
-		static_assert(exosuit::dependent_false_v<List>,
+		static_assert(exosuit::typewise::error_context<List>,
 			"[manipond::meta] Unsupported list type. Please use type_list to construct your list.");
 	};
 

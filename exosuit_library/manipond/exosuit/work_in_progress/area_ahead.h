@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 #pragma once
-#include <manipond/exosuit/error/dependent_false.h>
+#include <manipond/exosuit/error/error_context.h>
 
 
 //演化塘::外装件
@@ -18,7 +18,7 @@ namespace manipond::exosuit
 	template<typename... Type>
 	struct area_ahead
 	{
-		static_assert(dependent_false_v<Type...>,
+		static_assert(typewise::error_context<Type...>,
 			"[WIP] How about we explore the area ahead of us later? "
 			"前面的区域以后再来探索吧？");
 	};
@@ -26,7 +26,7 @@ namespace manipond::exosuit
 	template<typename... Type>
 	consteval void explore_later()
 	{
-		static_assert(dependent_false_v<Type...>, 
+		static_assert(typewise::error_context<Type...>, 
 			"[WIP] How about we explore the area ahead of us later? "
 			"前面的区域以后再来探索吧？");
 	}
