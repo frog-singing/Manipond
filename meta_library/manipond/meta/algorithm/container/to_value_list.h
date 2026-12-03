@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 #pragma once
-#include <manipond/exosuit/error/dependent_false.h>
+#include <manipond/exosuit/error/error_context.h>
 #include <manipond/meta/constraint/container.h>
 #include <manipond/meta/wrapper/list.h>
 #include "get_element.h"
@@ -22,7 +22,7 @@ namespace manipond::meta::container
 	template<auto Container, template<auto...> typename ValueList>
 	struct to_value_list_impl
 	{
-		static_assert(exosuit::dependent_false_v<decltype(Container)>,
+		static_assert(exosuit::typewise::error_context<decltype(Container)>,
 			"[manipond::meta] Error: Unsupported container type!\n"
 			"Expected: vector-like container or tuple-like container.");
 	};

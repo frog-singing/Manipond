@@ -6,7 +6,7 @@
 #include <version> //用于 __cpp_pack_indexing (C++26)，C++20标准
 #include <manipond/exosuit/adaptation/cxx_standard.h>
 
-#include <manipond/exosuit/error/dependent_false.h>
+#include <manipond/exosuit/error/error_context.h>
 #include "tag.h"
 #include "indexed_value.h"
 #include <cstddef> //用于 std::size_t
@@ -36,7 +36,7 @@ namespace manipond::meta::list
 	{
 		using type = value_list;
 		static constexpr std::size_t size{ sizeof...(Value) };
-		static constexpr bool empty{ !size };
+		static constexpr bool empty{ size == 0 };
 
 		//头参数
 		using head_type = typename value_list_trait<value_list>::head_type;
@@ -177,7 +177,7 @@ namespace manipond::meta::list
 	template<typename List>
 	struct as_value_list_impl
 	{
-		static_assert(exosuit::dependent_false_v<List>,
+		static_assert(exosuit::typewise::error_context<List>,
 			"[manipond::meta] Unsupported list type. Please use value_list to construct your list.");
 	};
 
